@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🔐 Password Strength Analyzer</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <h1 class="header-title">🔐 Password Security Analyzer</h1>
+                <p class="header-subtitle">Analyze, Generate, and Secure Your Digital Identity</p>
+            </div>
+        </div>
+    </header>
+
+    <main class="main">
+        <div class="container">
+            <div class="app-container">
+                <!-- Tab Navigation -->
+                <nav class="tab-nav" role="tablist">
+                    <button class="tab-btn active" data-tab="analyzer" role="tab" aria-controls="analyzer-panel" aria-selected="true">
+                        🔍 Analyzer
+                    </button>
+                    <button class="tab-btn" data-tab="generator" role="tab" aria-controls="generator-panel" aria-selected="false">
+                        🎲 Generator
+                    </button>
+                    <button class="tab-btn" data-tab="guide" role="tab" aria-controls="guide-panel" aria-selected="false">
+                        📚 Security Guide
+                    </button>
+                </nav>
+
+                <!-- Analyzer Tab -->
+                <div id="analyzer-panel" class="tab-panel active" role="tabpanel" aria-labelledby="analyzer">
+                    <div class="card">
+                        <div class="card__body">
+                            <h2>Password Strength Analysis</h2>
+                            <div class="password-input-group">
+                                <div class="form-group">
+                                    <label for="password-input" class="form-label">Enter Password to Analyze</label>
+                                    <div class="input-container">
+                                        <input 
+                                            type="password" 
+                                            id="password-input" 
+                                            class="form-control password-input" 
+                                            placeholder="Type your password here..."
+                                            autocomplete="new-password"
+                                            aria-describedby="password-help"
+                                        >
+                                        <button type="button" class="btn btn--secondary toggle-password" aria-label="Toggle password visibility">
+                                            👁️
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Strength Meter -->
+                            <div class="strength-meter-container">
+                                <div class="strength-info">
+                                    <span class="strength-label">Strength: <span id="strength-text">No password entered</span></span>
+                                    <span class="strength-score" id="strength-score">0%</span>
+                                </div>
+                                <div class="strength-meter">
+                                    <div class="strength-bar" id="strength-bar"></div>
+                                </div>
+                            </div>
+
+                            <!-- Security Metrics -->
+                            <div class="metrics-grid">
+                                <div class="metric-card">
+                                    <div class="metric-label">Entropy</div>
+                                    <div class="metric-value" id="entropy-value">0 bits</div>
+                                </div>
+                                <div class="metric-card">
+                                    <div class="metric-label">Estimated Crack Time</div>
+                                    <div class="metric-value" id="crack-time">Instant</div>
+                                </div>
+                                <div class="metric-card">
+                                    <div class="metric-label">Character Sets</div>
+                                    <div class="metric-value" id="charset-count">0</div>
+                                </div>
+                                <div class="metric-card">
+                                    <div class="metric-label">Length</div>
+                                    <div class="metric-value" id="password-length">0</div>
+                                </div>
+                            </div>
+
+                            <!-- Character Set Analysis -->
+                            <div class="charset-analysis">
+                                <h3>Character Set Analysis</h3>
+                                <div class="charset-badges">
+                                    <span class="badge" id="lowercase-badge">Lowercase</span>
+                                    <span class="badge" id="uppercase-badge">Uppercase</span>
+                                    <span class="badge" id="digits-badge">Digits</span>
+                                    <span class="badge" id="special-badge">Special Characters</span>
+                                </div>
+                            </div>
+
+                            <!-- Feedback Section -->
+                            <div class="feedback-section">
+                                <div class="feedback-column">
+                                    <h3 class="feedback-title strengths-title">✅ Strengths</h3>
+                                    <ul id="strengths-list" class="feedback-list"></ul>
+                                </div>
+                                <div class="feedback-column">
+                                    <h3 class="feedback-title weaknesses-title">⚠️ Weaknesses</h3>
+                                    <ul id="weaknesses-list" class="feedback-list"></ul>
+                                </div>
+                            </div>
+
+                            <!-- Suggestions -->
+                            <div class="suggestions-section">
+                                <h3>💡 Improvement Suggestions</h3>
+                                <ul id="suggestions-list" class="suggestions-list"></ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Generator Tab -->
+                <div id="generator-panel" class="tab-panel" role="tabpanel" aria-labelledby="generator">
+                    <div class="card">
+                        <div class="card__body">
+                            <h2>Secure Password Generator</h2>
+                            
+                            <div class="generator-options">
+                                <div class="form-group">
+                                    <label for="length-slider" class="form-label">Password Length: <span id="length-display">12</span></label>
+                                    <input type="range" id="length-slider" class="length-slider" min="8" max="50" value="12">
+                                </div>
+
+                                <div class="checkbox-group">
+                                    <h3>Character Sets</h3>
+                                    <label class="checkbox-label">
+                                        <input type="checkbox" id="include-lowercase" checked>
+                                        Lowercase letters (a-z)
+                                    </label>
+                                    <label class="checkbox-label">
+                                        <input type="checkbox" id="include-uppercase" checked>
+                                        Uppercase letters (A-Z)
+                                    </label>
+                                    <label class="checkbox-label">
+                                        <input type="checkbox" id="include-digits" checked>
+                                        Digits (0-9)
+                                    </label>
+                                    <label class="checkbox-label">
+                                        <input type="checkbox" id="include-special" checked>
+                                        Special characters (!@#$%...)
+                                    </label>
+                                </div>
+
+                                <div class="checkbox-group">
+                                    <h3>Options</h3>
+                                    <label class="checkbox-label">
+                                        <input type="checkbox" id="exclude-similar">
+                                        Exclude similar characters (0, O, l, I)
+                                    </label>
+                                    <label class="checkbox-label">
+                                        <input type="checkbox" id="exclude-ambiguous">
+                                        Exclude ambiguous characters ({, [, (, ), ], })
+                                    </label>
+                                </div>
+                            </div>
+
+                            <div class="generator-actions">
+                                <button class="btn btn--primary" id="generate-btn">🎲 Generate Password</button>
+                            </div>
+
+                            <div class="generated-password-container" id="generated-container" style="display: none;">
+                                <label for="generated-password" class="form-label">Generated Password</label>
+                                <div class="input-container">
+                                    <input type="text" id="generated-password" class="form-control" readonly>
+                                    <button type="button" class="btn btn--secondary" id="copy-btn">📋 Copy</button>
+                                </div>
+                                <div class="generated-analysis" id="generated-analysis"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Security Guide Tab -->
+                <div id="guide-panel" class="tab-panel" role="tabpanel" aria-labelledby="guide">
+                    <div class="guide-content">
+                        <div class="card">
+                            <div class="card__body">
+                                <h2>🛡️ NIST Password Guidelines</h2>
+                                <div class="guidelines-grid">
+                                    <div class="guideline-item">
+                                        <strong>Minimum Length:</strong> 8 characters, recommend 15+ characters
+                                    </div>
+                                    <div class="guideline-item">
+                                        <strong>Maximum Length:</strong> Support up to 64 characters
+                                    </div>
+                                    <div class="guideline-item">
+                                        <strong>Character Support:</strong> Allow all printable ASCII and Unicode characters
+                                    </div>
+                                    <div class="guideline-item">
+                                        <strong>Complexity:</strong> No arbitrary complexity requirements needed
+                                    </div>
+                                    <div class="guideline-item">
+                                        <strong>Expiration:</strong> No mandatory expiration unless compromise detected
+                                    </div>
+                                    <div class="guideline-item">
+                                        <strong>Breach Protection:</strong> Check against known breached password lists
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="card">
+                            <div class="card__body">
+                                <h2>🎯 Best Practices</h2>
+                                <ul class="best-practices-list">
+                                    <li>Use a password manager to generate and store unique passwords</li>
+                                    <li>Create long passphrases with 4-6 random words</li>
+                                    <li>Avoid personal information like names, dates, or locations</li>
+                                    <li>Don't reuse passwords across multiple accounts</li>
+                                    <li>Enable two-factor authentication when available</li>
+                                    <li>Regularly update passwords for critical accounts</li>
+                                    <li>Avoid common patterns like sequential numbers or keyboard walks</li>
+                                    <li>Consider using Unicode characters for increased entropy</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="card">
+                            <div class="card__body">
+                                <h2>⚠️ Common Weaknesses to Avoid</h2>
+                                <div class="weaknesses-grid">
+                                    <div class="weakness-item">
+                                        <strong>Too Short:</strong> Less than 8 characters
+                                    </div>
+                                    <div class="weakness-item">
+                                        <strong>Personal Info:</strong> Names, dates, locations
+                                    </div>
+                                    <div class="weakness-item">
+                                        <strong>Dictionary Words:</strong> Common words found in dictionaries
+                                    </div>
+                                    <div class="weakness-item">
+                                        <strong>Patterns:</strong> Repeated characters or predictable sequences
+                                    </div>
+                                    <div class="weakness-item">
+                                        <strong>Substitutions:</strong> @ for a, 3 for e (predictable)
+                                    </div>
+                                    <div class="weakness-item">
+                                        <strong>Keyboard Patterns:</strong> qwerty, asdf, 123456
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="card">
+                            <div class="card__body">
+                                <h2>🔐 Two-Factor Authentication</h2>
+                                <p>Even strong passwords can be compromised. Enable 2FA whenever possible:</p>
+                                <ul>
+                                    <li><strong>Authenticator Apps:</strong> Google Authenticator, Authy, Microsoft Authenticator</li>
+                                    <li><strong>Hardware Keys:</strong> YubiKey, Titan Security Key</li>
+                                    <li><strong>SMS/Phone:</strong> Less secure but better than none</li>
+                                    <li><strong>Backup Codes:</strong> Always save and store securely</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="app.js"></script>
+</body>
+</html>
